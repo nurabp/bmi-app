@@ -1,34 +1,27 @@
-// utils/bmiCalculator.js
 
-// Функция для определения категории ИМТ и цвета для UI
 function getBmiResult(bmi) {
     let category, color;
-    
-    // Используем критерии из задания 
-    if (bmi < 18.5) { // Недостаточный вес 
+
+    if (bmi < 18.5) { 
         category = 'Недостаточный вес';
-        color = '#ffc107'; // Желтый/Янтарный
-    } else if (bmi < 24.9) { // Нормальный вес 
+        color = '#ffc107'; 
+    } else if (bmi < 24.9) { 
         category = 'Нормальный вес';
-        color = '#28a745'; // Зеленый
-    } else if (bmi < 29.9) { // Избыточный вес 
+        color = '#28a745'; 
+    } else if (bmi < 29.9) { 
         category = 'Избыточный вес';
-        color = '#ff9800'; // Оранжевый
-    } else { // Ожирение 
+        color = '#ff9800'; 
+    } else { 
         category = 'Ожирение';
-        color = '#dc3545'; // Красный
+        color = '#dc3545'; 
     }
     return { category, color };
 }
 
-// Функция для расчета ИМТ
 function calculateBmi(weight, height) {
-    // Формула: BMI = weight (kg) / height² (m) 
     return weight / (height * height);
 }
 
-
-// Экспортируем функции, чтобы server.js мог их использовать
 module.exports = {
     getBmiResult,
     calculateBmi
