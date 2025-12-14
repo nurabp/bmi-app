@@ -1,23 +1,12 @@
-// server.js
 
-// 1. Подключение Express
 const express = require('express');
 const app = express();
 const port = 3000;
-
-// *******************************************************
-// НОВОЕ: Импортируем функции из нашего модуля
-// *******************************************************
 const { getBmiResult, calculateBmi } = require('./utils/bmiCalculator');
 
-// 2. Middleware для обработки данных из HTML-формы
 app.use(express.urlencoded({ extended: true }));
 
-// ===============================================
-// 3. GET /: Маршрут для отображения формы ввода
-// ===============================================
 app.get('/', (req, res) => {
-    // HTML-код формы с базовой стилизацией
     const formHtml = `
         <!DOCTYPE html>
         <html lang="ru">
@@ -55,15 +44,10 @@ app.get('/', (req, res) => {
 });
 
 
-// ===============================================
-// 4. POST /calculate-bmi: Расчет ИМТ
-// ===============================================
 app.post('/calculate-bmi', (req, res) => {
-    // Получение данных
     const weight = parseFloat(req.body.weight);
     const height = parseFloat(req.body.height);
     
-    // Валидация: Проверка на положительные числа 
     if (isNaN(weight) || isNaN(height) || weight <= 0 || height <= 0) {
         return res.status(400).send(`
             <p style="color: red; text-align: center;">
@@ -73,16 +57,11 @@ app.post('/calculate-bmi', (req, res) => {
         `);
     }
 
-    // *******************************************************
-    // ИСПОЛЬЗОВАНИЕ МОДУЛЯ: Вызываем функцию расчета
-    // *******************************************************
     const bmi = calculateBmi(weight, height); 
     const roundedBmi = bmi.toFixed(2);
     
-    // ИСПОЛЬЗОВАНИЕ МОДУЛЯ: Вызываем функцию определения категории
     const { category, color } = getBmiResult(bmi);
 
-    // Возврат результата в HTML (с цветовым кодированием )
     const resultHtml = `
         <!DOCTYPE html>
         <html lang="ru">
@@ -114,8 +93,6 @@ app.post('/calculate-bmi', (req, res) => {
     res.send(resultHtml);
 });
 
-
-// 5. Запуск сервера
 app.listen(port, () => {
     console.log(`Сервер запущен на порту ${port}`);
     console.log(`Откройте http://localhost:${port}`);
